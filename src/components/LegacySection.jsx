@@ -20,7 +20,7 @@ const LegacySection = () => {
         <div id="cardd" className="card">
           <img src={img2} alt="Life and Legacy" />
           <h3>Life and Legacy Coverage</h3>
-          <a href="https://konasal.netlify.app/#product">Learn More</a>
+          <a href="/build-your-plan">Learn More</a>
         </div>
         <div className="card">
           <img src={img3} alt="Multiple Income" />

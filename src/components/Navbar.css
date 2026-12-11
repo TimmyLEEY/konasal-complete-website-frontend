@@ -1,23 +1,30 @@
-body {
-  overflow-x: hidden; /* Prevent horizontal scroll */
+/* ========================================
+   KONASAL NAVIGATION
+======================================== */
+
+.navbar,
+.navbar * {
+  box-sizing: border-box;
 }
+
 .navbar {
-background-color: white;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-  position: fixed;   /* was sticky */
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  position: fixed;
   top: 0;
   left: 0;
-  width: 100%;       /* make sure it stretches */
+  right: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   z-index: 1000;
 }
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
+
+/* Navbar container */
+
 .navbar-container {
   max-width: 1200px;
-  margin: auto;
+  margin: 0 auto;
   padding: 0 20px;
   display: flex;
   align-items: center;
@@ -25,8 +32,28 @@ background-color: white;
   height: 70px;
 }
 
+/* Logo */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
 .navbar-logo img {
+  display: block;
   height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Navigation right */
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .nav-links {
@@ -37,72 +64,257 @@ background-color: white;
 
 .nav-links a {
   text-decoration: none;
-  color: #1a1a3c; /* dark navy */
+  color: #1a1a3c;
   font-weight: 500;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: #fbb034;
+}
+
+.nav-links .active-link {
+  color: #fbb034;
+}
+
+/* Logout */
+
+.logout-btn {
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1a1a3c;
+  cursor: pointer;
   transition: color 0.3s ease;
 }
 
-
-
-.nav-links a:hover {
-  color: #fbb034; /* orange hover */
+.logout-btn:hover {
+  color: #fbb034;
 }
 
-.active-link {
-  color: #fbb034; /* orange for active page */
+/* Profile */
+
+.profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
 }
-.logout-btn {
-  border: none;
-  text-decoration: none;
-  background: none;
-  font-size: 1.0rem;
-}
+
+/* Hamburger */
 
 .hamburger {
   display: none;
+  align-items: center;
+  justify-content: center;
   flex-direction: column;
   gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: none;
+  background: transparent;
   cursor: pointer;
 }
 
 .hamburger span {
-  width: 25px;
-  height: 3px;
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
   background-color: #1a1a3c;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
-/* Mobile View */
-@media screen and (max-width: 768px) {
+/* Hamburger animation */
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.navbar-backdrop {
+  display: none;
+}
+
+/* ========================================
+   MOBILE AND TABLET
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+  .navbar-container {
+    height: 68px;
+    padding: 0 20px;
+  }
+
+  .navbar-logo img {
+    height: 46px;
+  }
+
+  .nav-right {
+    gap: 12px;
+  }
+
   .hamburger {
     display: flex;
   }
- .nav-links {
-    position: fixed; /* fixed so it sits above all content */
-    top: 70px;
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
     right: 0;
-    background: white;
+    width: 100%;
+
+    display: flex;
     flex-direction: column;
-    width: 200px;
-    text-align: left;
-    padding: 20px;
-    gap: 20px;
-    box-shadow: -2px 0 8px rgba(0,0,0,0.05);
-    transform: translateX(100%); /* Fully off-screen */
-    transition: transform 0.3s ease-in-out;
-    z-index: 999;
+    align-items: stretch;
+    gap: 0;
+
+    padding: 12px 24px 24px;
+
+    background-color: #ffffff;
+
+    border-top: 1px solid #eeeeee;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease,
+      transform 0.25s ease;
+
+    z-index: 1002;
   }
 
   .nav-links.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-links a,
+  .nav-links .logout-btn {
+    display: block;
+    width: 100%;
+    padding: 16px 0;
+    font-size: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .nav-links a:last-child,
+  .nav-links .logout-btn:last-child {
+    border-bottom: none;
+  }
+
+  .navbar-backdrop {
+    display: block;
+    position: fixed;
+    top: 68px;
+    left: 0;
     right: 0;
-     transform: translateX(0);
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.25);
+    z-index: 1001;
+  }
+
+  .profile-icon {
+    margin: 0;
+  }
+
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+  .navbar-container {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .navbar-logo img {
+    height: 42px;
+  }
+
+  .nav-right {
+    gap: 8px;
+  }
+
+  .nav-links {
+    padding: 10px 20px 20px;
+    max-height: calc(100dvh - 64px);
+  }
+
+  .navbar-backdrop {
+    top: 64px;
+  }
+
+  .hamburger span {
+    width: 23px;
+  }
+
+}
+
+/* Accessibility */
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 2px solid #fbb034;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar *,
+  .navbar *::before,
+  .navbar *::after {
+    transition: none !important;
   }
 }
 
-.profile-icon {
-  margin-left: 20px;
-  cursor: pointer;
+
+/* Reserve space for the fixed navbar */
+
+#root {
+  padding-top: 70px;
+  box-sizing: border-box;
 }
 
-.profile-icon:hover {
-  color: #fbb034;
+/* Tablet and mobile */
+@media screen and (max-width: 900px) {
+  #root {
+    padding-top: 68px;
+  }
+}
+
+/* Small mobile devices */
+@media screen and (max-width: 480px) {
+  #root {
+    padding-top: 64px;
+  }
 }

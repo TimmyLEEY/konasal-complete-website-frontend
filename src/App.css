@@ -1,12 +1,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
+/* Global layout reset */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
 body {
   font-family: 'Montserrat', sans-serif;
 }
+
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Application styles */
+
 .App {
   text-align: center;
 }
-
 
 .App-logo {
   height: 40vmin;
@@ -38,6 +55,7 @@ body {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }

@@ -20,13 +20,13 @@ const Login = () => {
 
     try {
       setLoading(true);
-      const res = await axios.post(
-        "https://konasal-complete-website-backend.onrender.com/api/auth/login",
-        {
-          email,
-          password,
-        }
-      );
+     const res = await axios.post(
+  `${process.env.REACT_APP_API_URL}/api/auth/login`,
+  {
+    email,
+    password,
+  }
+);
 
       const { token, user } = res.data;
       localStorage.setItem("userToken", token);

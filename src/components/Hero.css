@@ -1,119 +1,264 @@
+/* ========================================
+   KONASAL HERO SECTION
+======================================== */
+
+.hero,
+.hero * {
+  box-sizing: border-box;
+}
+
 .hero {
   width: 100%;
-  height: 100vh; /* desktop height */
+  min-height: 80vh;
+  min-height: 80svh;
+
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
+
   position: relative;
-  margin-top: 10px;
+  isolation: isolate;
+
+  text-align: center;
+  padding: 40px 24px;
+  margin: 0;
 }
 
-.hero-overlay {
-  padding: 20px;
-  border-radius: 8px;
-  transform: translateY(-70px);
-  max-width: 90%;
-  margin: 0 auto;
-}
-
-.hero h1 {
-  font-size: 3.2rem;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 15px;
-  line-height: 1.2;
-}
-
-.hero p {
-  font-size: 1.4rem;
-  color: white;
-  margin-bottom: 25px;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 15px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.hero-buttons a {
-  border: 2px solid white;
-  color: white;
-  padding: 12px 24px;
-  font-size: 1.2rem;
-  border-radius: 50px;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.hero-buttons a:hover {
-  background-color: white;
-  color: black;
-}
+/* Background overlay */
 
 .hero::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+  pointer-events: none;
 }
 
-/* Tablet */
-@media (max-width: 1024px) {
-  .hero h1 {
-    font-size: 2.4rem;
-  }
-  .hero p {
-    font-size: 1.2rem;
-  }
+/* Hero content */
+
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto;
+  padding: 0;
+  transform: none;
 }
 
-/* Mobile */
-@media (max-width: 768px) {
+/* Heading */
+
+.hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  color: #ffffff;
+
+  margin: 0 0 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 span {
+  display: block;
+  margin-top: 4px;
+}
+
+/* Description */
+
+.hero p {
+  max-width: 750px;
+
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  line-height: 1.65;
+  color: #ffffff;
+
+  margin: 0 auto 28px;
+}
+
+/* Buttons */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.hero-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 160px;
+  min-height: 50px;
+
+  border: 2px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+
+  padding: 12px 26px;
+
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.4;
+
+  border-radius: 50px;
+  text-decoration: none;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.hero-buttons a:hover {
+  background-color: #ffffff;
+  color: #1a1a3c;
+}
+
+.hero-buttons a:focus-visible {
+  outline: 2px solid #fbb034;
+  outline-offset: 5px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media screen and (max-width: 1024px) {
   .hero {
-    height: 70vh; /* reduce section height */
+    min-height: 550px;
+    padding: 40px 24px;
   }
-  .hero h1 {
-    font-size: 1.8rem;
-  }
-  .hero p {
-    font-size: 1rem;
-    margin-bottom: 20px;
-  }
+
   .hero-overlay {
-    transform: translateY(-40px); /* move overlay up less */
-    padding: 15px;
+    max-width: 850px;
   }
-  .hero-buttons {
-    flex-direction: column; /* stack buttons vertically */
-    gap: 12px; /* space between buttons */
+
+  .hero h1 {
+    font-size: 2.6rem;
   }
-  .hero-buttons a {
-    font-size: 1rem;
-    padding: 10px 20px;
+
+  .hero p {
+    font-size: 1.15rem;
+    max-width: 620px;
   }
 }
 
-/* Extra small phones */
-@media (max-width: 480px) {
+/* ========================================
+   MOBILE
+======================================== */
+
+@media screen and (max-width: 768px) {
   .hero {
-    height: 45vh; /* even shorter for small phones */
+    min-height: 440px;
+    padding: 35px 24px;
+    background-position: center;
   }
+
+  .hero::before {
+    background: rgba(0, 0, 0, 0.58);
+  }
+
+  .hero-overlay {
+    max-width: 520px;
+  }
+
   .hero h1 {
-    font-size: 1.5rem;
+    font-size: clamp(1.85rem, 5.5vw, 2.4rem);
+    line-height: 1.25;
+    margin-bottom: 16px;
   }
+
+  .hero h1 span {
+    margin-top: 4px;
+  }
+
+  .hero p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-width: 420px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-buttons a {
+    width: 100%;
+    max-width: 280px;
+    min-height: 48px;
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media screen and (max-width: 480px) {
+  .hero {
+    min-height: 400px;
+    padding: 30px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.65rem, 6.8vw, 2rem);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  .hero-buttons a {
+    max-width: 260px;
+    min-height: 46px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ========================================
+   EXTRA SMALL DEVICES
+======================================== */
+
+@media screen and (max-width: 360px) {
+  .hero {
+    padding: 28px 16px;
+    min-height: 380px;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
   .hero p {
     font-size: 0.9rem;
   }
-  .hero-overlay {
-    transform: translateY(-30px);
-    padding: 10px;
-  }
+
   .hero-buttons a {
-    padding: 8px 18px;
+    max-width: 240px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-buttons a {
+    transition: none;
   }
 }

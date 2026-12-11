@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./Login.css";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
 
@@ -12,9 +12,9 @@ const Signup = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // 👁️ states for toggling visibility
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] =
+    useState(false);
 
   const navigate = useNavigate();
 
@@ -31,22 +31,38 @@ const Signup = () => {
       return;
     }
 
+    const API_URL = process.env.REACT_APP_API_URL;
+
+    console.log("Current API URL:", API_URL);
+
+    if (!API_URL) {
+      setError("API URL is not configured.");
+      return;
+    }
+
     setLoading(true);
 
     try {
-      const res = await axios.post("https://konasal-complete-website-backend.onrender.com/api/auth/register", {
-        name,
-        email,
-        password,
-      });
+      const res = await axios.post(
+        `${API_URL}/api/auth/register`,
+        {
+          name,
+          email,
+          password,
+        }
+      );
 
       if (res.status === 201) {
         toast.success("✅ Account created successfully!");
         navigate("/login");
       }
     } catch (err) {
-      console.error(err);
-      setError(err.response?.data?.message || "Something went wrong. Try again.");
+      console.error("Registration error:", err);
+
+      setError(
+        err.response?.data?.message ||
+          "Something went wrong. Try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -58,16 +74,22 @@ const Signup = () => {
         {/* Left side text */}
         <div className="login-left">
           <h1>KONASAL</h1>
+
           <p>
-            Helping Black immigrants turn struggle into strategy & legacy.
-            Our hustle is sacred.
+            Helping Black immigrants turn struggle into
+            strategy & legacy. Our hustle is sacred.
           </p>
         </div>
 
         {/* Right side form */}
         <div className="login-right">
-          <form className="login-form" onSubmit={handleSubmit}>
-            {error && <p style={{ color: "red" }}>{error}</p>}
+          <form
+            className="login-form"
+            onSubmit={handleSubmit}
+          >
+            {error && (
+              <p style={{ color: "red" }}>{error}</p>
+            )}
 
             <input
               type="text"
@@ -76,6 +98,7 @@ const Signup = () => {
               onChange={(e) => setName(e.target.value)}
               required
             />
+
             <input
               type="email"
               placeholder="Email"
@@ -93,9 +116,12 @@ const Signup = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 required
               />
+
               <span
                 className="toggle-password"
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() =>
+                  setShowPassword(!showPassword)
+                }
               >
                 {showPassword ? "🙈" : "👁️"}
               </span>
@@ -104,12 +130,17 @@ const Signup = () => {
             {/* Confirm Password Input */}
             <div className="password-wrapper">
               <input
-                type={showConfirmPassword ? "text" : "password"}
+                type={
+                  showConfirmPassword ? "text" : "password"
+                }
                 placeholder="Confirm Password"
                 value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
+                onChange={(e) =>
+                  setConfirmPassword(e.target.value)
+                }
                 required
               />
+
               <span
                 className="toggle-password"
                 onClick={() =>
@@ -120,8 +151,16 @@ const Signup = () => {
               </span>
             </div>
 
-            <button type="submit" className="login-btn" disabled={loading}>
-              {loading ? <div className="spinner"></div> : "Create Account"}
+            <button
+              type="submit"
+              className="login-btn"
+              disabled={loading}
+            >
+              {loading ? (
+                <div className="spinner"></div>
+              ) : (
+                "Create Account"
+              )}
             </button>
 
             <hr />

@@ -17,13 +17,13 @@ const AdminPage = () => {
 
     try {
       setLoading(true);
-      const resForms = await fetch("https://konasal-complete-website-backend.onrender.com/api/forms", {
+      const resForms = await fetch(`${process.env.REACT_APP_API_URL}/api/forms`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const formsData = await resForms.json();
       setForms(formsData || []);
 
-      const resEbook = await fetch("https://konasal-complete-website-backend.onrender.com/api/ebook", {
+      const resEbook = await fetch(`${process.env.REACT_APP_API_URL}/api/ebook`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const ebookData = await resEbook.json();
